@@ -1,5 +1,3 @@
-# Blend Design System: Theme Provider & Token Architecture
-
 A comprehensive guide to understanding and using Blend's sophisticated design token system and theme provider architecture.
 
 ## Table of Contents

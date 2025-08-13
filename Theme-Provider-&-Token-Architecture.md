@@ -232,7 +232,7 @@ const responsiveButtonTokens = {
 
 ## Theme Provider System
 
-### Core Architecture
+### Core Architecture at Blend Library Level
 
 ```typescript
 // packages/blend/lib/context/ThemeProvider.tsx
@@ -264,7 +264,7 @@ const ThemeProvider = ({
 ### Basic Setup
 
 ```bash
-npm install @juspay/blend-design-system react react-dom styled-components
+npm install @juspay/blend-design-system
 ```
 
 ```typescript

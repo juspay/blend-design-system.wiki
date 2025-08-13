@@ -1,3 +1,5 @@
+# Blend Design System: Theme Provider & Token Architecture
+
 A comprehensive guide to understanding and using Blend's sophisticated design token system and theme provider architecture.
 
 ## Table of Contents
@@ -7,7 +9,7 @@ A comprehensive guide to understanding and using Blend's sophisticated design to
 3. [Component Token Architecture](#component-token-architecture)
 4. [Theme Provider System](#theme-provider-system)
 5. [Implementation Guide](#implementation-guide)
-6. [Best Practices & Guidelines](#best-practices--guidelines)
+6. [Conclusion](#conclusion)
 
 ---
 
@@ -333,136 +335,6 @@ const ThemeSwitcher = () => {
   )
 }
 ```
-
----
-
-## Best Practices & Guidelines
-
-### Foundation vs Component Tokens
-
-**Use Foundation Tokens for:**
-- Custom components that don't fit existing patterns
-- Layout containers needing basic spacing/colors
-- Prototyping new ideas
-- Global styles
-
-```typescript
-// ✅ Good: Custom layout with foundation tokens
-const PageLayout = styled.div`
-  background-color: ${props => props.theme.foundationTokens.colors.gray[25]};
-  padding: ${props => props.theme.foundationTokens.unit[32]};
-`
-```
-
-**Use Component Tokens for:**
-- Components matching existing design patterns
-- Ensuring consistency with the design system
-- Supporting all interactive states
-- Responsive behavior
-
-```typescript
-// ✅ Good: Consistent button-like behavior
-const CustomActionCard = () => {
-  const tokens = useComponentToken('BUTTON')
-  const cardTokens = tokens.lg.backgroundColor.secondary.default
-  
-  return (
-    <StyledCard $backgroundColor={cardTokens.default}>
-      Card content
-    </StyledCard>
-  )
-}
-```
-
-### Common Anti-Patterns
-
-```typescript
-// ❌ Bad: Hardcoding values
-const BadButton = styled.button`
-  background-color: #2B7FFF;
-  padding: 8px 16px;
-`
-
-// ❌ Bad: Inconsistent token mixing
-const InconsistentButton = () => (
-  <button style={{
-    backgroundColor: foundationTokens.colors.primary[500], // Foundation
-    padding: buttonTokens.lg.padding.md.default,          // Component
-    borderRadius: '8px',                                  // Hardcoded
-  }}>
-    Mixed approach
-  </button>
-)
-
-// ✅ Good: Consistent approach
-const ConsistentButton = () => {
-  const tokens = useComponentToken('BUTTON').lg
-  return (
-    <button style={{
-      backgroundColor: tokens.backgroundColor.primary.default.default,
-      padding: tokens.padding.md.default,
-      borderRadius: tokens.borderRadius.primary.default.default,
-    }}>
-      Consistent styling
-    </button>
-  )
-}
-```
-
-### Extending the System
-
-```typescript
-// Add new foundation tokens
-const extendedTheme = {
-  ...FOUNDATION_THEME,
-  colors: {
-    ...FOUNDATION_THEME.colors,
-    tertiary: { 50: '#F8FAFC', 500: '#64748B', 950: '#020617' },
-  },
-  unit: { ...FOUNDATION_THEME.unit, 72: '72px', 96: '96px' },
-}
-
-// Create new component token patterns
-export type CardTokensType = {
-  backgroundColor: { [variant in 'default' | 'elevated']: string }
-  padding: { [size in 'sm' | 'md' | 'lg']: string }
-  shadow: { [variant in 'default' | 'elevated']: string }
-}
-```
-
-### Troubleshooting
-
-**Common Issues:**
-
-1. **Token values not updating after theme change**
-   ```typescript
-   // ❌ Problem: Stale references
-   const staticTokens = tokens.lg // Won't update
-   
-   // ✅ Solution: Dynamic access
-   const dynamicColor = tokens.lg.color.primary.default.default
-   ```
-
-2. **Performance with frequent re-renders**
-   ```typescript
-   // ❌ Problem: New objects every render
-   const styles = { backgroundColor: tokens.lg.backgroundColor[variant] }
-   
-   // ✅ Solution: Memoize
-   const styles = useMemo(() => ({ 
-     backgroundColor: tokens.lg.backgroundColor[variant] 
-   }), [tokens, variant])
-   ```
-
-3. **Debugging token resolution**
-   ```typescript
-   // Debug utility
-   const debugTokens = (componentName) => {
-     const tokens = useComponentToken(componentName)
-     console.log(`🎨 ${componentName} Tokens:`, tokens)
-     return tokens
-   }
-   ```
 
 ---
 

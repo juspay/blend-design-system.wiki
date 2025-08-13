@@ -25,3 +25,4 @@ Unless stated otherwise, all content is licensed under the [MIT License](https:/
 ---
 
 **Made with ❤️ by the Juspay Blend Design System Team**
+

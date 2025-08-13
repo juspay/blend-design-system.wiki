@@ -1,5 +1,3 @@
----
-
 ## 🤝 Community & Contributions
 
 The **Blend Design System** is a living project maintained by the Juspay Design & Engineering teams with support from the wider community.  

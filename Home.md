@@ -6,8 +6,10 @@ Each track described here is not just a project but a continuous effort towards 
 
 ---
 
-<details>
-<summary>🚀 <b>Quick Status Board 2.0</b> (click to expand)</summary>
+<details open>
+
+<summary><h2> &nbsp; 🚀 Quick Status Board</h2></summary> <br>
+
 
 | Track | Status | Priority | Progress | Owner | Target Release |
 |-------|--------|----------|----------|-------|----------------|

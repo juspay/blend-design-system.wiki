@@ -1,5 +1,3 @@
-# Blend Design System – Tracks & Initiatives
-
 The **Blend Design System** is the single source of truth for building cohesive, scalable, and accessible interfaces across Juspay’s dashboards and SaaS products. This wiki provides a deep, end-to-end view of all ongoing and upcoming initiatives, serving as the reference point for internal teams, open-source contributors, and the wider community.  
 
 Each track described here is not just a project but a continuous effort towards building, maintaining, and evolving the design system in a way that scales with product needs while staying aligned with best practices in design, development, accessibility, and performance.

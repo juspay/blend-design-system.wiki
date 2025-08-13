@@ -542,13 +542,3 @@ Blend's theme provider and token architecture provides:
 3. **Leverage TypeScript**: Type system guides correct usage
 4. **Design responsively**: Consider multiple screen sizes from the start
 5. **Optimize performance**: Memoize token resolution in critical components
-
-### Resources
-
-- **[Component Documentation](https://juspay.design/docs/)**: Complete API and examples
-- **[Storybook](https://juspay.design/storybook)**: Interactive playground
-- **[GitHub Repository](https://github.com/juspay/blend-design-system)**: Source code and contributions
-
----
-
-*Maintained by the Juspay Blend Design System team. For questions or contributions, visit our [GitHub repository](https://github.com/juspay/blend-design-system).*

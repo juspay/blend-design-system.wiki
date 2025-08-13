@@ -1,3 +1,5 @@
+# Blend Design System: Theme Provider & Token Architecture
+
 A comprehensive guide to understanding and using Blend's sophisticated design token system and theme provider architecture.
 
 ## Table of Contents
@@ -169,31 +171,47 @@ Blend follows: **`$component.[$target].$property.[$variant].[$type].[$state]`**
 - **`[$variant]`** (Optional): Semantic variants - `primary`, `secondary`, `danger`
 - **`[$state]`** (Optional): Interactive states - `default`, `hover`, `active`, `disabled`
 
-### Button Token Example
+### Token Structure Example
+
+Here's a simplified example following the naming convention:
 
 ```typescript
-// Real Button token structure
-const buttonTokens = {
-  backgroundColor: {
-    primary: {
-      default: {
-        default: 'linear-gradient(180deg, #0561E2 -5%, #2B7FFF 107.5%)',
-        hover: '#2B7FFF',
-        active: 'linear-gradient(180deg, #0561E2 -5%, #2B7FFF 107.5%)',
-        disabled: '#8EC5FF',
-      },
-      iconOnly: { /* same structure */ },
-      inline: { default: 'none', hover: 'none', active: 'none', disabled: 'none' },
+// Token structure: $component.[$target].$property.[$variant].[$state]
+const componentTokens = {
+  BUTTON: {                           // $component
+    backgroundColor: {                // $property
+      primary: {                      // $variant
+        default: {                    // $target (button style)
+          default: foundationTokens.colors.primary[500],    // $state
+          hover: foundationTokens.colors.primary[600],
+          disabled: foundationTokens.colors.primary[300]
+        },
+        iconOnly: {                   // $target
+          default: foundationTokens.colors.primary[500],
+          hover: foundationTokens.colors.primary[600],
+          disabled: foundationTokens.colors.primary[300]
+        }
+      }
     },
-    secondary: { /* similar structure with different colors */ },
-  },
-  padding: {
-    sm: { default: '6px 16px', iconOnly: '9px 9px', inline: '0px 0px' },
-    md: { default: '8px 16px', iconOnly: '10px 10px', inline: '0px 0px' },
-    lg: { default: '14px 16px', iconOnly: '16px 16px', inline: '0px 0px' },
-  },
+    padding: {                        // $property (no state for sizing)
+      md: {                           // $size (acts as variant)
+        default: foundationTokens.unit[16],    // $target - simple padding value
+        iconOnly: foundationTokens.unit[12]   // $target - smaller for icon buttons
+      }
+    }
+  }
 }
+
+// Usage examples:
+// componentTokens.BUTTON.backgroundColor.primary.default.hover
+// componentTokens.BUTTON.padding.md.iconOnly
 ```
+
+**Key Points:**
+- **References foundation tokens** - Component tokens map to foundation values
+- **Not all levels always present** - `padding` skips `$state` since size doesn't change on interaction
+- **Semantic naming** - Use meaningful names that describe purpose, not appearance
+
 
 ### Responsive Design
 
@@ -238,62 +256,6 @@ const ThemeProvider = ({
 }
 ```
 
-### Token Consumption
-
-#### Using Component Tokens
-
-```typescript
-import { useComponentToken } from '@juspay/blend-design-system'
-
-const Button = ({ variant = 'primary', size = 'md', disabled, children }) => {
-  const tokens = useComponentToken('BUTTON')
-  const currentBreakpoint = useCurrentBreakpoint() // 'sm' or 'lg'
-  const responsiveTokens = tokens[currentBreakpoint]
-  
-  const state = disabled ? 'disabled' : 'default'
-  const backgroundColor = responsiveTokens.backgroundColor[variant].default[state]
-  const padding = responsiveTokens.padding[size].default
-  
-  return (
-    <StyledButton $backgroundColor={backgroundColor} $padding={padding}>
-      {children}
-    </StyledButton>
-  )
-}
-```
-
-#### Using Foundation Tokens
-
-```typescript
-import { useTheme } from '@juspay/blend-design-system'
-
-const CustomComponent = () => {
-  const { foundationTokens } = useTheme()
-  
-  return (
-    <div style={{
-      color: foundationTokens.colors.primary[500],
-      padding: foundationTokens.unit[24],
-      boxShadow: foundationTokens.shadows.md,
-    }}>
-      Custom content
-    </div>
-  )
-}
-```
-
-### Type Safety
-
-Full TypeScript support provides:
-- **Autocomplete**: Token paths suggested as you type
-- **Error Prevention**: Invalid paths caught at compile time
-- **Documentation**: Hover to see values and descriptions
-
-```typescript
-const tokens = useComponentToken('BUTTON')
-tokens.backgroundColor.primary.default.hover // ✅ Valid
-tokens.backgroundColor.invalid.path.here     // ❌ TypeScript error
-```
 
 ---
 
@@ -308,7 +270,6 @@ npm install @juspay/blend-design-system react react-dom styled-components
 ```typescript
 // App.tsx
 import { ThemeProvider } from '@juspay/blend-design-system'
-import '@juspay/blend-design-system/style.css'
 
 function App() {
   return (
@@ -372,24 +333,6 @@ const ThemeSwitcher = () => {
       <YourApp />
     </ThemeProvider>
   )
-}
-```
-
-### Performance Optimization
-
-```typescript
-// Memoize token resolution for expensive components
-const useOptimizedTokens = (variant, size, state) => {
-  const tokens = useComponentToken('BUTTON')
-  
-  return useMemo(() => {
-    const responsiveTokens = tokens.lg
-    return {
-      backgroundColor: responsiveTokens.backgroundColor[variant].default[state],
-      color: responsiveTokens.color[variant].default[state],
-      padding: responsiveTokens.padding[size].default,
-    }
-  }, [tokens, variant, size, state])
 }
 ```
 
